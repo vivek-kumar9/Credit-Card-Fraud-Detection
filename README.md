@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection using Machine Learning
 
-Detecting fraudulent credit card transactions when only about 0.17% of them are fraud. On data like this a model can be 99.8% accurate and still catch nothing, so I looked at how much fraud it catches and how many false alarms it raises instead of accuracy.
+Detecting fraudulent credit card transactions when only about 0.17% of them are fraud. On data like this a model can look very accurate and still catch nothing, so I looked at how much fraud it catches and how many false alarms it raises instead of accuracy.
 
 ## Dataset
 
@@ -35,7 +35,7 @@ Python, NumPy, pandas, scikit-learn, XGBoost, Matplotlib, Seaborn
 ## What I learned
 
 - Accuracy tells you very little on data this imbalanced
-- The 0.5 threshold is only a default. Where to set it depends on what a missed fraud costs compared with a false alarm
+- The default threshold is only a starting point. Where to set it depends on what a missed fraud costs compared with a false alarm
 - XGBoost scaled better than Random Forest on this data
 
 ## Limitations
