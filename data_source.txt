@@ -4,5 +4,5 @@ Transactions: 284,807
 Fraud Rate: ~0.17%
 
 Note:
-The dataset is not included in this repository due to size and licensing constraints.
-It can be downloaded directly from Kaggle.
+The dataset isn't included here because of its size and licence.
+You can download it from Kaggle.

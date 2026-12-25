@@ -1,52 +1,51 @@
 # Credit Card Fraud Detection using Machine Learning
 
-## 📌 Overview
-This project focuses on detecting fraudulent credit card transactions in a highly imbalanced dataset using machine learning techniques. The goal is not just high accuracy, but effective fraud detection while minimizing false positives in a real-world alert system.
+Detecting fraudulent credit card transactions when only about 0.17% of them are fraud. On data like this a model can be 99.8% accurate and still catch nothing, so I looked at how much fraud it catches and how many false alarms it raises instead of accuracy.
 
-## 📂 Dataset
-- **Source:** Kaggle – Credit Card Fraud Detection Dataset  
-- **Transactions:** 284,807  
-- **Fraud Rate:** ~0.17%  
-- **Features:** PCA-transformed features (`V1–V28`) + `Amount`  
-- **Target:** `Class` (1 = Fraud, 0 = Legitimate)
+## Dataset
 
-The dataset is not included in this repository due to size and licensing constraints.
+The Credit Card Fraud Detection dataset from Kaggle:
 
-## ⚙️ Tech Stack
-- Python  
-- NumPy, Pandas  
-- Scikit-learn  
-- XGBoost  
-- Matplotlib, Seaborn  
+- 284,807 transactions, ~0.17% of them fraud
+- Features: `V1-V28` (already PCA-transformed) and `Amount`
+- Target: `Class` (1 = fraud, 0 = legitimate)
 
-## 🔄 Project Workflow
-1. Data loading and inspection  
-2. Train–test split with stratification  
-3. Handling class imbalance using SMOTE  
-4. Baseline modeling with Random Forest  
-5. Main modeling using XGBoost  
-6. Model evaluation using ROC-AUC  
-7. Precision–Recall analysis  
-8. Threshold tuning to reduce false positives  
-9. Feature importance analysis  
+It isn't included here because of its size and licence.
 
-## 📊 Results
-- **ROC-AUC:** ~0.95  
-- **Key Outcome:** ~32% reduction in false positives via threshold tuning  
-- **Focus:** Alert optimization rather than raw accuracy  
+## Tools
 
-## 💡 Key Learnings
-- Accuracy is misleading for highly imbalanced datasets  
-- Threshold selection is a business decision, not a model default  
-- XGBoost scales better than Random Forest for large imbalanced data  
+Python, NumPy, pandas, scikit-learn, XGBoost, Matplotlib, Seaborn
 
-## ⚠️ Limitations
-- No temporal validation  
-- PCA features limit interpretability  
-- SMOTE may introduce synthetic bias  
+## What I did
 
+1. Loaded and inspected the data
+2. Made a stratified train-test split
+3. Balanced the training set with SMOTE
+4. Trained a Random Forest as the baseline
+5. Trained XGBoost as the main model
+6. Compared them on ROC-AUC
+7. Used the precision-recall curve to tune the decision threshold and cut false positives
+8. Checked which features matter most
 
-## 🚀 Future Improvements
-- Cost-sensitive learning  
-- Time-based validation  
-- Concept drift handling  
+## Results
+
+- ROC-AUC: ~0.95
+- Threshold tuning: ~32% fewer false positives
+
+## What I learned
+
+- Accuracy tells you very little on data this imbalanced
+- The 0.5 threshold is only a default. Where to set it depends on what a missed fraud costs compared with a false alarm
+- XGBoost scaled better than Random Forest on this data
+
+## Limitations
+
+- The split ignores time, so there is no test on later transactions
+- The PCA features can't be interpreted
+- SMOTE trains the model on synthetic fraud cases, which can add bias
+
+## Next steps
+
+- Cost-sensitive learning
+- Time-based validation
+- Handling concept drift
